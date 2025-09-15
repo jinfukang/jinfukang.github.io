@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗宙成长 - 游戏启动</title>
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #4a90e2, #7b68ee, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: linear-gradient(45deg, #4a90e2, #7b68ee);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(74, 144, 226, 0.3);
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .spinner {
+            border: 4px solid #333;
+            border-top: 4px solid #4a90e2;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .instructions {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>暗宙成长</h1>
+        <p style="font-size: 1.2em; margin-bottom: 30px;">宇宙深空多人成长游戏</p>
+        
+        <div id="status" class="status">
+            <div class="spinner"></div>
+            <p>正在检查服务器状态...</p>
+        </div>
+        
+        <div id="buttons" style="display: none;">
+            <a href="index.html" class="btn">开始游戏</a>
+            <a href="launcher.html" class="btn">高级启动器</a>
+        </div>
+        
+        <div class="instructions">
+            <h3>快速启动方法：</h3>
+            <ol>
+                <li><strong>方法一（推荐）</strong>: 双击 <code>start.bat</code> 文件</li>
+                <li><strong>方法二</strong>: 运行命令 <code>npm run auto</code></li>
+                <li><strong>方法三</strong>: 运行命令 <code>node auto-start.js</code></li>
+            </ol>
+            
+            <h3>游戏玩法：</h3>
+            <ul>
+                <li>鼠标控制角色移动</li>
+                <li>收集光点增加体积和能量</li>
+                <li>大的玩家可以吞噬小的玩家</li>
+                <li>避免被更大的玩家吞噬</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        async function checkServer() {
+            try {
+                const response = await fetch('http://localhost:3000', {
+                    method: 'HEAD',
+                    mode: 'no-cors'
+                });
+                showSuccess();
+            } catch (error) {
+                showError();
+            }
+        }
+        
+        function showSuccess() {
+            document.getElementById('status').innerHTML = `
+                <p style="color: #28a745;">✅ 服务器已运行，可以开始游戏！</p>
+            `;
+            document.getElementById('buttons').style.display = 'block';
+        }
+        
+        function showError() {
+            document.getElementById('status').innerHTML = `
+                <p style="color: #dc3545;">❌ 服务器未运行</p>
+                <p>请先启动服务器，然后刷新此页面</p>
+            `;
+        }
+        
+        // 检查服务器状态
+        checkServer();
+        
+        // 每3秒检查一次
+        setInterval(checkServer, 3000);
+    </script>
+</body>
+</html>
